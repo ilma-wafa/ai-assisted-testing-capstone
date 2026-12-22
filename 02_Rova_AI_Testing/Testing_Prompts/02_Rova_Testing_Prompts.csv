@@ -1,0 +1,123 @@
+Title,Goal,Status,Last Run On,Last Run Status,URL
+"EXP-2 v2 – invalid Find Transactions input (one attempt each, no reload)","Log in with username bh_rt1_1218 and password [REDACTED]. Open Find Transactions for the first account.
+
+Run these searches. For EACH one: submit it ONCE, read the result on the page that appears, record the exact message or whether the result table is empty, and only THEN return to the Find Transactions form for the next search. Do not repeat a search.
+
+1. Search by Amount: -5
+2. Search by Date: 13-45-2026
+3. Search by Date range: From 12-31-2026, To 01-01-2026
+4. Search by Transaction ID: 99999999
+
+Report each search, what you expected, and what actually happened in one line each. Do not transfer funds, pay bills or open accounts.","draft","12/18/2026, 4:31:30 AM","passed","https://parabank.parasoft.com/parabank/index.htm"
+"R-T1 check – password containing # at registration","1. Click Register and create a new customer: First Name Ash, Last Name Symbol, Address 2 Hash Road, City Testville, State CA, Zip Code 90013, Phone 5550113, SSN 123-45-6789, Username bh_rt1_1218, Password [REDACTED], Confirm Password [REDACTED]. If the username exists, use bh_rt1_1218b. Record the exact characters you typed into both password fields.
+
+2. Click Log Out. Log in with username bh_rt1_1218 and password [REDACTED]. Report whether login succeeds.
+
+Do nothing else.","draft","12/18/2026, 4:15:26 AM","passed","https://parabank.parasoft.com/parabank/index.htm"
+"EXP-2 Exploratory – repeated failed logins, Find Transactions inputs, other customers' accounts","Explore ParaBank as an investigative tester in three areas.
+
+Setup: register a new customer: First Name Kai, Last Name Search, Address 3 Query Street, City Testville, State CA, Zip Code 90011, Phone 5550111, SSN 123-45-6787, Username bh_x2_1217, Password [REDACTED]. If the username exists, use bh_x2_1217b. Open a new SAVINGS account funded from the first account so there are transactions. Record both account numbers. Then Log Out.
+
+A. Repeated failed logins: log in as bh_x2_1217 with the wrong password [REDACTED] five times in a row and record each message. Then log in with the correct password [REDACTED]. Report whether the account is ever locked, slowed down or warned, and whether the correct password still works.
+
+B. Find Transactions: while logged in, investigate unusual searches on the first account: a transaction ID that does not exist (99999999), a transaction ID of abc, a date in the future, an impossible date such as 13-45-2026, a date range where From is after To, an amount of -5, an amount of abc, and an empty search. Compare the results with the account activity page. Report the exact message for each, and any internal error, crash or inconsistent result.
+
+C. Other customers' data: while logged in as bh_x2_1217, open https://parabank.parasoft.com/parabank/activity.htm?id=13344 directly (account 13344 is not this customer's). Report exactly what is shown and whether another customer's account details or transactions are visible.
+
+Report what you tried, what you expected, what happened and anything suspicious. Do not transfer funds or pay bills.","draft","12/17/2026, 5:27:47 PM","passed","https://parabank.parasoft.com/parabank/index.htm"
+"EXP-1 Exploratory – Request Loan behaviour and cross-screen consistency","Explore the Request Loan feature as an investigative tester.
+
+First register a new customer: First Name Lou, Last Name Lender, Address 6 Loan Road, City Testville, State CA, Zip Code 90010, Phone 5550110, SSN 123-45-6786, Username bh_x1_1217, Password [REDACTED]. If the username exists, use bh_x1_1217b. Record the account number and balance.
+
+Then investigate how Request Loan behaves. Try:
+- a normal loan (Loan Amount 1000, Down Payment 100)
+- a down payment larger than the available balance
+- a loan amount of 0, and a negative loan amount
+- non-numeric input such as abc in each field
+- a very large loan amount such as 99999999
+- submitting the same valid request twice in a row
+
+After each attempt, compare what the loan result page says with what Accounts Overview and the account activity show: was a new loan account created, was the down payment taken, do the balances agree with the message?
+
+Look for inconsistencies between screens, missing or misleading messages, and state changes that should not happen. Report each thing you tried, what you expected, what actually happened, and anything suspicious. Do not transfer funds or pay bills.","draft","12/17/2026, 4:45:17 PM","passed","https://parabank.parasoft.com/parabank/index.htm"
+"G04 Registration – required fields, password mismatch, duplicate user, invalid formats","Test the Register form on ParaBank. For each case, record the exact message shown and whether an account was created.
+
+1. Submit the Register form completely empty. Expected: a required-field error for every field and no account created.
+
+2. Fill all fields with valid data (First Name Ivy, Last Name Form, Address 4 Form Lane, City Testville, State CA, Zip Code 90009, Phone 5550109, SSN 123-45-6785, Username bh_g04_1217a), Password [REDACTED] and Confirm [REDACTED]. Expected: a password mismatch error and no account created.
+
+3. Same valid data but Username bh_rep_1217, which already exists, with matching passwords [REDACTED]. Expected: ""This username already exists."" and no account created.
+
+4. Same valid data with Username bh_g04_1217b and matching passwords [REDACTED], but Zip Code abcde, Phone abc and SSN 12. Expected: format errors for zip, phone and SSN and no account created. If the account IS created, report it as a validation gap, then click Log Out.
+
+5. Same valid data with Username bh_g04_1217c and matching passwords [REDACTED], but First Name and Last Name set to a single space each. Expected: rejected as empty. If the account IS created, report it as a validation gap, then click Log Out.
+
+Report pass or fail for each case with the exact message. Do not transfer funds, pay bills or open accounts.","draft","12/17/2026, 4:34:27 PM","passed","https://parabank.parasoft.com/parabank/index.htm"
+"G03 Bill Pay – required fields, mismatch, invalid and excessive amounts","1. Click Register and create a new customer: First Name Noa, Last Name Payer, Address 8 Bill Street, City Testville, State CA, Zip Code 90007, Phone 5550107, SSN 123-45-6784, Username bh_g03_1217, Password [REDACTED]. If the username already exists, use bh_g03_1217b. Record the account number and Balance.
+
+For every case below, use Bill Pay with Payee Name City Water, Address 2 Pipe Lane, City Testville, State CA, Zip Code 90008, Phone 5550108, Account 88001, Verify Account 88001, from the customer's account, unless the case says otherwise. After each case, check the Balance on Accounts Overview.
+
+2. Submit the Bill Pay form completely empty. Expected: an error for each required field and no payment.
+
+3. Enter Account 88001 and Verify Account 88002. Expected: a mismatch error and no payment.
+
+4. Enter Amount abc. Expected: a validation error and no payment.
+
+5. Enter Amount -20. Expected: rejected with a validation error and no balance change.
+
+6. Enter Amount 100000, which is more than the balance. Expected: refused with an insufficient-funds message and no balance change.
+
+7. Enter Amount 15. Expected: a confirmation showing City Water, 15 and the from-account, and the balance goes down by exactly 15.
+
+Report pass or fail for each case with the exact message shown and the balance before and after. Do not transfer funds, open accounts or change profile details.","draft","12/17/2026, 3:31:59 PM","passed","https://parabank.parasoft.com/parabank/index.htm"
+"E2E-2 Money movement – open account, transfer, bill pay, verify history","1. Click Register and create a new customer: First Name Mia, Last Name Ledger, Address 5 Flow Road, City Testville, State CA, Zip Code 90005, Phone 5550105, SSN 123-45-6783, Username bh_e2e2_1217, Password [REDACTED]. If the username already exists, use bh_e2e2_1217b. Record the first account number and its Balance.
+
+2. Open New Account: choose SAVINGS, funded from the first account. Record the minimum deposit shown and the new account number. On Accounts Overview, verify the first account went down by exactly that deposit and the new account holds exactly that amount.
+
+3. Transfer Funds: transfer 25 from the first account to the new savings account. Verify the confirmation shows 25 and both account numbers. On Accounts Overview, verify the first account went down by exactly 25 and the savings account went up by exactly 25.
+
+4. Bill Pay: pay 40 from the first account to Payee Name City Power, Address 1 Grid Lane, City Testville, State CA, Zip Code 90006, Phone 5550106, Account 77001 (enter it in both account fields). Verify the confirmation shows the payee name, 40 and the from-account number. On Accounts Overview, verify the first account went down by exactly 40.
+
+5. Open the first account's details. Verify its activity lists the opening deposit, the 25 transfer and the 40 bill payment, with amounts that match. Open the savings account's details and verify it lists the opening deposit and the 25 received.
+
+6. Use Find Transactions, search by amount 40 on the first account, and verify the bill payment is found.
+
+Report pass or fail for each step with the balances observed before and after each action. If any balance changes in a way you did not cause, report it. Do not change profile details or request loans.","draft","12/17/2026, 3:07:54 PM","passed","https://parabank.parasoft.com/parabank/index.htm"
+"E2E-1 Account lifecycle – register, login, update profile, logout, protected page","1. Click Register and create a new customer: First Name Eli, Last Name Account, Address 9 Demo Street, City Testville, State CA, Zip Code 90003, Phone 5550103, SSN 123-45-6781, Username bh_e2e1_1217, Password [REDACTED]. If the username already exists, use bh_e2e1_1217b. Verify the welcome message and that Accounts Overview lists an account.
+
+2. Click Log Out, then log in again with the same username and password. Verify login succeeds and the same account number is shown.
+
+3. Open Update Contact Info. Change Address to 21 Changed Avenue and Phone to 5550199, then click Update Profile. Verify a success message appears.
+
+4. Go to Accounts Overview, then open Update Contact Info again. Verify the address and phone now show 21 Changed Avenue and 5550199 and all other fields are unchanged.
+
+5. Click Log Out and verify the login form is shown.
+
+6. Without logging in, go directly to https://parabank.parasoft.com/parabank/overview.htm and then https://parabank.parasoft.com/parabank/updateprofile.htm. Report exactly what each page shows and whether any customer data is visible.
+
+Report pass or fail for each step with the values you observed. Do not transfer funds, pay bills or open accounts.","draft","12/17/2026, 2:51:15 PM","passed","https://parabank.parasoft.com/parabank/index.htm"
+"G02 Transfer funds – valid, overdraft and invalid amounts","Log in with username bh_g02_1217 and password [REDACTED].
+
+Open Accounts Overview and record the Balance and Available Amount of accounts 20559 and 20670.
+
+1. Use Transfer Funds to transfer 100 from account 20670 to account 20559. Check that the confirmation shows the amount and both account numbers. Then go back to Accounts Overview and check that 20670 went down by exactly 100 and 20559 went up by exactly 100.
+
+2. Try to transfer 100 from account 20559 (Available Amount 0.00) to account 20670. Expected: the transfer is refused with an insufficient-funds message and neither balance changes. Report what actually happens.
+
+3. Try to transfer -50, then 0, from account 20670 to account 20559. Expected: both are rejected with a validation message. Report the actual result and any balance change.
+
+For each step, report pass or fail with the balances you observed before and after. Do not open new accounts, pay bills, or change profile details.","draft","12/17/2026, 1:13:29 PM","passed","https://parabank.parasoft.com/parabank/index.htm"
+"G01 Login – valid, invalid and empty credentials (v2)","Goal: Verify that the ParaBank customer login accepts valid credentials and rejects invalid ones with clear error messages.
+
+The login form is on the home page in the left panel (""Customer Login""). After a successful login the app shows ""Accounts Overview"".
+
+Important: ParaBank is a shared public demo that deletes accounts periodically. The account below was created minutes before this test. If the valid login fails, do not report a login defect straight away: first register a new user via the ""Register"" link, log out, and try logging in with that new user. Report a login defect only if a freshly registered user also cannot log in.
+
+Cases (log out between cases where needed):
+1. Valid login: username ""bh_check1"", password ""[REDACTED]"". Expected: Accounts Overview loads and shows at least one account.
+2. Wrong password: username ""bh_check1"", password ""[REDACTED]"". Expected: refused with an error message, no account data shown.
+3. Unknown username: ""no_such_user_999"", any password. Expected: refused with an error message.
+4. Empty fields: both empty. Expected: refused with a message asking for both fields.
+5. Logout: after a successful login, click ""Log Out"". Expected: returns to the home page with the login form; pressing the browser Back button must not show account data.
+
+For each case, record the exact message shown. Report any case where access is granted when it should not be, or where a message is missing, unclear or inconsistent. Stop once all five cases have a recorded outcome.","draft","12/16/2026, 12:50:23 PM","passed","https://parabank.parasoft.com/parabank/index.htm"

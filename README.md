@@ -1,8 +1,8 @@
-# AI-Assisted Testing of ParaBank — with human judgement in the loop
+# AI-Assisted Testing of ParaBank - with human judgement in the loop
 
-**Built to Break. Trained to Fix.** — #BUG_HUNTER
+**Built to Break. Trained to Fix.** - #BUG_HUNTER
 
-A QA capstone testing a banking web app with an autonomous AI agent (Rova AI) and an API testing tool (Scandium) — then verifying everything the tools claimed before calling any of it a defect.
+A QA capstone testing a banking web app with an autonomous AI agent (Rova AI) and an API testing tool (Scandium) - then verifying everything the tools claimed before calling any of it a defect.
 
 The point of this project isn't the bug count. It's the judgement: writing prompts that work, telling real defects from false alarms, and backing every claim with evidence. Some of the most useful findings came from *not* trusting the tools.
 
